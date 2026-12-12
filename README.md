@@ -1,5 +1,7 @@
 # Lumen Analytics (demo dashboard)
 
+**Live demo:** <https://claudecpmclaude-jpg.github.io/saas-analytics-dashboard/>
+
 An analytics dashboard for a **fictional** SaaS product: KPI cards, a trend
 chart, weekly signups, revenue by plan and a customer table. Every chart is
 drawn by hand in SVG; there is no chart library and no framework.
