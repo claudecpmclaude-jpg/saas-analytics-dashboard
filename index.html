@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen Analytics · Overview (demo dashboard)</title>
+    <meta
+      name="description"
+      content="Demo analytics dashboard for a fictional SaaS product, with hand-built SVG charts."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M7 22l6-7 5 4 7-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" />
+            <path d="M7 22l6-7 5 4 7-10" />
+          </svg>
+          Lumen
+        </div>
+        <nav aria-label="Main">
+          <a href="#main" aria-current="page">Overview</a>
+          <a href="#accounts-section">Accounts</a>
+          <span class="nav-disabled" title="Not part of this demo">Revenue</span>
+          <span class="nav-disabled" title="Not part of this demo">Experiments</span>
+          <span class="nav-disabled" title="Not part of this demo">Settings</span>
+        </nav>
+        <p class="sidebar-note">Demo dashboard. Lumen is fictional and the data is generated.</p>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <button
+            id="menu-toggle"
+            class="icon-button menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-label="Toggle sidebar"
+          >
+            ☰
+          </button>
+          <div>
+            <h1>Overview</h1>
+            <p id="range-label" class="muted">Last 30 days</p>
+          </div>
+          <div class="topbar-actions">
+            <label class="sr-only" for="range">Date range</label>
+            <select id="range">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="true">
+              <span class="sr-only">Dark theme</span>
+              <span class="label" aria-hidden="true">Dark</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="main">
+          <section class="kpis" aria-label="Key metrics">
+            <article id="kpi-mrr" class="kpi">
+              <h2>MRR</h2>
+              <p class="kpi-value">–</p>
+              <p class="kpi-delta"></p>
+            </article>
+            <article id="kpi-activeUsers" class="kpi">
+              <h2>Active users</h2>
+              <p class="kpi-value">–</p>
+              <p class="kpi-delta"></p>
+            </article>
+            <article id="kpi-signups" class="kpi">
+              <h2>New signups</h2>
+              <p class="kpi-value">–</p>
+              <p class="kpi-delta"></p>
+            </article>
+            <article id="kpi-churnRate" class="kpi">
+              <h2>Churn rate</h2>
+              <p class="kpi-value">–</p>
+              <p class="kpi-delta"></p>
+            </article>
+          </section>
+
+          <section class="panel panel-wide" aria-labelledby="trend-title">
+            <div class="panel-head">
+              <h2 id="trend-title">Monthly recurring revenue</h2>
+              <div id="metric-tabs" class="tabs" role="tablist" aria-label="Metric">
+                <button type="button" role="tab" aria-selected="true" data-metric="mrr">MRR</button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-metric="activeUsers"
+                >
+                  Active users
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-metric="signups"
+                >
+                  Signups
+                </button>
+              </div>
+            </div>
+            <div id="trend-chart" class="chart-box"></div>
+          </section>
+
+          <div class="panel-row">
+            <section class="panel" aria-labelledby="signups-title">
+              <h2 id="signups-title">Signups per week</h2>
+              <div id="signups-chart" class="chart-box"></div>
+            </section>
+            <section class="panel" aria-labelledby="plans-title">
+              <h2 id="plans-title">MRR by plan</h2>
+              <div id="plan-chart" class="donut-box"></div>
+            </section>
+          </div>
+
+          <section id="accounts-section" class="panel panel-wide" aria-labelledby="accounts-title">
+            <div class="panel-head">
+              <h2 id="accounts-title">Accounts</h2>
+              <div class="table-tools">
+                <label class="sr-only" for="account-search">Search accounts</label>
+                <input id="account-search" type="search" placeholder="Search name or country" />
+                <label class="sr-only" for="plan-filter">Plan</label>
+                <select id="plan-filter">
+                  <option value="">All plans</option>
+                  <option value="starter">Starter</option>
+                  <option value="team">Team</option>
+                  <option value="business">Business</option>
+                </select>
+                <button id="export-csv" class="button" type="button">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table id="accounts">
+                <caption class="sr-only">
+                  Customer accounts. Column headers sort the table.
+                </caption>
+                <thead>
+                  <tr></tr>
+                </thead>
+                <tbody id="accounts-body"></tbody>
+              </table>
+            </div>
+            <p id="no-accounts" class="muted" hidden>No accounts match these filters.</p>
+            <div class="pager">
+              <span id="page-info" class="muted" aria-live="polite"></span>
+              <div>
+                <button id="prev-page" class="button button-quiet" type="button">Previous</button>
+                <button id="next-page" class="button button-quiet" type="button">Next</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
